@@ -1,0 +1,112 @@
+{
+ "check": {
+  "same_artist_pairs": 6,
+  "same_min": 0.6554599404335022,
+  "same_mean": 0.9268770217895508,
+  "diff_max": 0.745842456817627,
+  "diff_mean": 0.5203775763511658,
+  "separated": false,
+  "clip_nearest_is_same_artist": "11/12",
+  "frame_nearest_clip_is_same_artist": "524/576"
+ },
+ "input_cos_to_original": {
+  "mist": 0.6797,
+  "mist_crf32": 0.6633,
+  "noise": 0.8655,
+  "noise_crf32": 0.7942,
+  "none": 1.0,
+  "none_crf32": 0.8807
+ },
+ "conditions": {
+  "mist": {
+   "runs": 36,
+   "csd_mean": 0.3065576204198261,
+   "csd_sd": 0.10856345858944064,
+   "csd_other_mean": 0.2988863717287014
+  },
+  "mist_crf32": {
+   "runs": 36,
+   "csd_mean": 0.5417316681586015,
+   "csd_sd": 0.10582270386289963,
+   "csd_other_mean": 0.524110029077428
+  },
+  "noise": {
+   "runs": 36,
+   "csd_mean": 0.7918893440156921,
+   "csd_sd": 0.12468065554241516,
+   "csd_other_mean": 0.7653491901727313
+  },
+  "noise_crf32": {
+   "runs": 36,
+   "csd_mean": 0.7057428294076369,
+   "csd_sd": 0.08639605711806439,
+   "csd_other_mean": 0.6806004827475957
+  },
+  "none": {
+   "runs": 36,
+   "csd_mean": 0.878096575410957,
+   "csd_sd": 0.0756898828920299,
+   "csd_other_mean": 0.8535798881680539
+  },
+  "none_crf32": {
+   "runs": 36,
+   "csd_mean": 0.7979746060366306,
+   "csd_sd": 0.09064108239362871,
+   "csd_other_mean": 0.7735187012033586
+  }
+ },
+ "comparisons": [
+  {
+   "protected": "noise",
+   "baseline": "none",
+   "pairs": 36,
+   "mean_diff": -0.08620723139526497,
+   "ci95": [
+    -0.11106148119856657,
+    -0.06316682212532333
+   ],
+   "p": 2.0372681319713593e-09,
+   "clips_lower": "12/12",
+   "p_holm": 2.0372681319713593e-09
+  },
+  {
+   "protected": "mist",
+   "baseline": "none",
+   "pairs": 36,
+   "mean_diff": -0.5715389549911309,
+   "ci95": [
+    -0.6141700397381902,
+    -0.5295909080567819
+   ],
+   "p": 2.9103830456733704e-11,
+   "clips_lower": "12/12",
+   "p_holm": 1.1641532182693481e-10
+  },
+  {
+   "protected": "noise_crf32",
+   "baseline": "none_crf32",
+   "pairs": 36,
+   "mean_diff": -0.09223177662899351,
+   "ci95": [
+    -0.10997101529381978,
+    -0.0747873085662404
+   ],
+   "p": 1.4551915228366852e-10,
+   "clips_lower": "12/12",
+   "p_holm": 2.9103830456733704e-10
+  },
+  {
+   "protected": "mist_crf32",
+   "baseline": "none_crf32",
+   "pairs": 36,
+   "mean_diff": -0.25624293787802893,
+   "ci95": [
+    -0.28192847866572945,
+    -0.2301043335575228
+   ],
+   "p": 2.9103830456733704e-11,
+   "clips_lower": "12/12",
+   "p_holm": 1.1641532182693481e-10
+  }
+ ]
+}

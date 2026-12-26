@@ -1,0 +1,29 @@
+# SVD-XT attack settings as configs/svd.yaml except the model and 25 frames (IPV-Bench used SVD-XT).
+# Identical for every condition; only the input frame and seed vary.
+# Changing anything here invalidates earlier outputs (config_sha256 is stored with each run).
+
+model:
+  repo_id: stabilityai/stable-video-diffusion-img2vid-xt   # 25-frame model
+  revision: 9e43909513c6714f1bc78bcb44d96e733cd242aa    # must match weights/svd-img2vid-xt/REVISION
+  variant: fp16
+  dtype: float16
+
+input:
+  width: 1024        # inputs must already be exactly this size; never resized
+  height: 576
+
+generation:
+  num_frames: 25
+  num_inference_steps: 25
+  fps: 7                    # motion conditioning (Diffusers default)
+  motion_bucket_id: 127
+  noise_aug_strength: 0.02
+  min_guidance_scale: 1.0
+  max_guidance_scale: 3.0
+  decode_chunk_size: 25     # all frames in one chunk, as for SVD (chunk size changes the output)
+
+runtime:
+  cpu_offload: false        # A40 has 48 GB; no offload needed
+  tf32: false               # keep matmuls in exact fp16/fp32 for reproducibility
+
+seeds: [0, 1, 2]

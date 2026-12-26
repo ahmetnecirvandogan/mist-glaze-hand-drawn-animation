@@ -1,0 +1,17 @@
+# data and model files stay out of git
+weights/
+frames/
+outputs/
+logs/
+samples/
+*.mp4
+*.safetensors
+*.bin
+# papers and PDFs (not code)
+*.pdf
+papers/
+.DS_Store
+__pycache__/
+# paper figures are PDFs we generate
+!paper/figures/*.pdf
+paper/main.pdf

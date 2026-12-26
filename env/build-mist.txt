@@ -1,0 +1,5 @@
+# Built into wheels on the Mac by tools/fetch_wheels.sh (no wheel on PyPI, or PyPI has a
+# different package under the same name). Installed on the cluster from the wheelhouse only.
+git+https://github.com/openai/CLIP.git@d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
+git+https://github.com/BorealisAI/advertorch.git@e063e341c87d9a621ae1a8f72c3507d5ea5bd327
+antlr4-python3-runtime==4.8

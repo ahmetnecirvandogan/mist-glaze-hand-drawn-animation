@@ -1,0 +1,19 @@
+# 12 clips = 2 per artist, 6 artists. Only these Anita works (all CC BY, from the Blender Cloud
+# gallery) keep timeline frame numbers, so their held drawings can be rebuilt (see prepare_frames.py).
+# Composition = finished frames. start = timeline frame number of the clip's first frame.
+# Single-scene works give two non-overlapping segments, except Sierra Dragon: its timeline is only
+# 58 frames (40-97), so its two clips overlap by 38 frames.
+length: 48  # frames per clip, 2 s at 24 fps
+clips:
+  - {id: pirate_a,  source: pirate/composition/204_a,         start: 1}    # Sergi Miranda
+  - {id: pirate_b,  source: pirate/composition/204_a,         start: 105}
+  - {id: hero_a,    source: hero/composition/214_a,           start: 2}    # Daniel Martinez Lara; 2.39:1, cropped
+  - {id: hero_b,    source: hero/composition/216_a,           start: 1}
+  - {id: trapeze_a, source: trapeze_artist/composition/219_a, start: 1}    # Jordi Porras
+  - {id: trapeze_b, source: trapeze_artist/composition/219_a, start: 90}
+  - {id: dance_a,   source: dance/composition/221_a,          start: 1}    # Lien-ze Tsao
+  - {id: dance_b,   source: dance/composition/221_a,          start: 65}
+  - {id: sierra_a,  source: sierra_dragon/composition/207_a,  start: 40}   # Pepe Sanchez; 960x409, cropped
+  - {id: sierra_b,  source: sierra_dragon/composition/207_a,  start: 50}
+  - {id: fox_a,     source: big_bad_fox/composition/210_a,    start: 51}   # Christoph Lendenfeld; square, cropped
+  - {id: fox_b,     source: big_bad_fox/composition/210_a,    start: 111}

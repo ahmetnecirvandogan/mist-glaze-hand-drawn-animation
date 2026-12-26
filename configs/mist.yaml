@@ -1,0 +1,24 @@
+# Mist v1 settings, identical for every frame. Docs-recommended values (Strength 16, Steps 100,
+# Fused mode, Fused weight 1) except size: 576 + non_resize keeps our 1024x576 frames unchanged,
+# where the docs' 512 would rescale them (and protection must be the last change before H.264).
+
+source:
+  repo: psyker-team/mist
+  commit: 99f5f3c455022bef77ef25ba440a4289ea472d25
+  sd_checkpoint: CompVis/stable-diffusion-v-1-4-original@f0bb45b49990512c454cf2c5670b0952ef2f9c71
+  clip: openai/clip-vit-large-patch14@32bd64288804d66eefd0ccbe215aa642df71cc41
+
+input:
+  width: 1024
+  height: 576
+
+mist:
+  epsilon: 16        # Strength; final L-inf budget is (epsilon+1)/255 after rounding
+  steps: 100
+  alpha: 1           # per-step size (Mist default)
+  mode: 2            # 0 textural, 1 semantic, 2 fused
+  fused_weight: 1    # Mist's --rate; internal weight = 10 ** (fused_weight + 3)
+  input_size: 576    # short side; with non_resize the 1024x576 frame is not rescaled
+  block_num: 1
+  object: false      # prompt "a painting" (style), not "a photo"
+  seed: 23           # Mist's default seed, reset before every frame

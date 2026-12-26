@@ -1,0 +1,31 @@
+--extra-index-url https://download.pytorch.org/whl/cu113
+# Mist v1 (psyker-team/mist @ 99f5f3c), versions from its environments.yml; Python 3.8.
+# Only the packages on Mist's run path; webui/training extras (gradio, streamlit, ...) left out.
+torch==1.11.0+cu113
+torchvision==0.12.0+cu113
+numpy==1.19.2
+pillow==9.5.0
+pytorch-lightning==1.4.2
+torchmetrics==0.6.0
+tensorboard==2.11.2
+protobuf==3.20.3
+setuptools==59.5.0         # torch 1.11 tensorboard import breaks with newer setuptools
+pyyaml==5.4.1
+omegaconf==2.1.1
+einops==0.3.0
+transformers==4.19.2
+tokenizers==0.12.1
+huggingface-hub==0.10.1
+kornia==0.6.0
+ftfy==6.1.1
+regex==2023.12.25
+tqdm==4.66.1
+scipy==1.6.3              # newest scipy that accepts numpy 1.19.2
+packaging==21.3
+six==1.16.0                # imported by torch.utils.tensorboard, undeclared
+antlr4-python3-runtime==4.8   # omegaconf 2.1.1 dep; sdist only, built locally
+# built from source, see env/build-mist.txt
+# taming-transformers: not a wheel (no __init__.py, upstream installs it with -e);
+# ~/animprot/taming_src at 3ba01b2 goes on PYTHONPATH in the Slurm scripts instead
+clip
+advertorch

@@ -1,0 +1,27 @@
+# Second attacker model family: Wan2.2-TI2V-5B, image-to-video. Pilot settings.
+# Changing anything here invalidates earlier outputs (config_sha256 is stored with each run).
+
+model:
+  pipeline: wan
+  repo_id: Wan-AI/Wan2.2-TI2V-5B-Diffusers     # Apache-2.0
+  revision: b8fff7315c768468a5333511427288870b2e9635
+  dtype: bfloat16           # transformer and text encoder; the VAE runs in float32
+
+input:
+  width: 1024               # both sides divide by 32, so the frames need no resizing
+  height: 576               # (the model's own size is 1280x704)
+
+generation:
+  num_frames: 49            # 2 s at the model's 24 fps, as long as the source clips (model default: 121)
+  num_inference_steps: 50   # model default
+  guidance_scale: 5.0       # model default
+  # One prompt for every run. It names no style and no artist, so any style comes from the frame.
+  # Chosen among 4 prompt settings on 3 unprotected frames only (highest CSD, no overexposure).
+  prompt: "The character moves gently and naturally. The background and lighting stay the same. The camera is still."
+  # Empty: the model's default negative prompt pushes away from "style", "artwork" and "painting", and scored lower.
+  negative_prompt: ""
+
+runtime:
+  tf32: false
+
+seeds: [0, 1, 2]
