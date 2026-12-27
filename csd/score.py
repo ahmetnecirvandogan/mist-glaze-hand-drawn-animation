@@ -40,6 +40,7 @@ COMPARISONS += [("glaze" + s, "mist" + s) for s in ("", "_crf32intra", "_den")]
 # start-frame conditions: frames coded alone at CRF 23 / 28, and noise as small as Glaze's change (3/255)
 COMPARISONS += [("glaze" + s, "none" + s) for s in ("_crf23intra", "_crf28intra")]
 COMPARISONS += [("noise3", "none"), ("glaze", "noise3")]
+COMPARISONS += [("noise3_crf32intra", "none_crf32intra"), ("glaze_crf32intra", "noise3_crf32intra")]
 # difference of differences: is the protection effect different between two encodings? (A vs B)
 CONTRASTS = [(f"{p}_crf32", "none_crf32", f"{p}_crf32intra", "none_crf32intra") for p in ("noise", "mist", "glaze")]
 CONTRASTS += [(f"{p}_br23", "none_br23", f"{p}_crf23", "none_crf23") for p in ("mist", "glaze")]

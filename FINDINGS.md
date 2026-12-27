@@ -10,8 +10,8 @@ original frames, lower = further away).
 
 ## Answer so far (updated 2026-12-26)
 
-**Partly for Mist, very little for Glaze. At their default settings neither tool gave both a small change to
-the drawing and an effect that lasts through compression and a simple filter.**
+**Partly for Mist, very little for Glaze. At default settings Mist changes the drawing a lot and loses about half of its effect to strong
+compression; before compression its effect looks more like a damaged video than a lost style. Glaze changes the drawing little, and little that is specific to it is left after compression.**
 
 | default settings, change vs unprotected | Mist | Glaze |
 |---|---|---|
@@ -29,6 +29,7 @@ What follows is about Mist unless Glaze is named; most conditions were run for M
 
 - **Mist on clean frames:** CSD -0.55, all 12 clips; same with SVD-XT (-0.57).
 - **Glaze on clean frames:** CSD -0.11, all 12 clips. Random noise of the same size does nothing (0.000).
+  After CRF 32, more than half of the -0.03 that is left also appears with that noise.
   Compression leaves -0.07 (CRF 23), -0.04 (CRF 28), -0.03 (CRF 32); after denoising nothing that matters is left (-0.004,
   and +0.002 by the second style measure).
 - **Compression curve:** -0.42 (CRF 23), -0.34 (CRF 28), -0.28 (CRF 32); at a fixed bitrate budget
@@ -64,6 +65,44 @@ stronger attackers (learned purification);
 other models beyond SVD/SVD-XT and Wan2.2, and denoising on Wan2.2; how much of the effect is style rather than scene.
 
 ---
+
+## 2026-12-27: More than half of what is left of Glaze after CRF 32 also appears with plain noise
+
+Uniform noise of at most 3/255, compressed like Glaze's frames (CRF 32, each frame coded alone), 180 SVD runs. 95% CI over clips.
+
+| after CRF 32 | CSD | VGG statistics |
+|---|---|---|
+| noise 3/255 vs unprotected | -0.017 [-0.023, -0.012], 12/12 | -0.008 [-0.015, -0.002], 10/12 |
+| Glaze vs unprotected | -0.030 [-0.039, -0.022], 12/12 | -0.023 [-0.036, -0.012], 12/12 |
+| **Glaze vs that noise** | -0.013 [-0.019, -0.007], 10/12 | -0.015 [-0.024, -0.008], 11/12 |
+
+- Without compression the same noise does nothing (0.000), so compression itself turns small noise into a small effect.
+- About 57% of Glaze's remaining CSD effect (34% by VGG) is matched by noise. What is specific to Glaze is about a tenth of its effect
+  before compression (CSD -0.013 of -0.106, VGG -0.015 of -0.232).
+- Over the 6 artists (t interval) the difference to noise holds by CSD [-0.023, -0.002] but not quite by VGG [-0.031, +0.000].
+- Not run on Wan2.2. Data: `results/noise3/`.
+
+## 2026-12-27: Mist's score falls below the level of a different artist: damage, not another style
+
+Mean similarity of the generated videos to frames of their own artist and of the five other artists (`csd/other_artists.py`).
+
+| SVD | CSD own | CSD others | VGG own | VGG others |
+|---|---|---|---|---|
+| unprotected | 0.873 | 0.478 | 0.705 | -0.137 |
+| Mist | 0.318 | 0.115 | 0.041 | -0.019 |
+| Mist, CRF 32 | 0.516 | 0.226 | 0.264 | -0.070 |
+| Mist, denoised | 0.689 | 0.366 | 0.301 | -0.080 |
+| Glaze | 0.767 | 0.390 | 0.473 | -0.104 |
+
+- By CSD, Mist's videos score lower against their own artist (0.32) than unprotected videos score against other artists (0.48), and they are
+  further from every other artist too. That points to a damaged video more than to another style. VGG statistics do not put them below that level.
+- Same picture on Wan2.2 (0.426 against 0.464). After CRF 32 Mist is just above the level on both models.
+- **Intervals over the 6 artists** (t, 5 degrees of freedom) instead of 12 clips: every Mist effect holds. Glaze after CRF 32 holds by CSD
+  (-0.030 [-0.048, -0.013]) but not by VGG (-0.023 [-0.047, +0.001]); on Wan2.2 likewise (VGG -0.052 [-0.108, +0.004]).
+- **Same coding for both tools:** each frame coded alone at CRF 32, Mist keeps 45% (VGG 41%) and Glaze 29% (10%). The 51% for Mist is for whole videos.
+- **The denoising filter is not free by both measures:** unprotected frames stay at 0.87 by CSD but drop from 0.705 to 0.652 by VGG.
+- The 60 start frames show 55 different drawings.
+- Data: `results/other_artists.tsv`.
 
 ## 2026-12-26: The pattern holds on a second model family, Wan2.2
 

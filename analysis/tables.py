@@ -21,6 +21,10 @@ def load(path):
 CSD, VGG, XT, WCSD, WVGG = (load(p) for p in ("results/k5/csd_summary.json", "results/k5/metric2_summary.json", "results/xt_k5/csd_summary.json",
                                                "results/wan_pilot/csd_summary.json", "results/wan_pilot/metric2_summary.json"))
 
+# noise as small as Glaze's change after CRF 32, scored in its own run (the shared conditions agree exactly)
+for E, m in ((CSD, "csd"), (VGG, "metric2")):
+    E.update({k: v for k, v in load(f"results/noise3/{m}_summary.json").items() if k not in E})
+
 
 def num(v, d=2):
     return f"{v:.{d}f}".replace("-", "$-$") if abs(v) >= 0.5 * 10 ** -d else f"{0:.{d}f}"

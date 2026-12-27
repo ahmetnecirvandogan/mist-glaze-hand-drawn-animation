@@ -22,8 +22,9 @@ conda activate svd
 CONDS=()
 for p in none noise mist glaze; do for s in "" _crf23 _crf28 _crf32 _crf32intra _br23 _vp9br23 _hevcbr23 _av1br23 _av1sz23; do CONDS+=("$p$s"); done; done
 CONDS+=(mist_once noise_once mist_once_crf32 noise_once_crf32)
-CONDS+=(noise3 none_crf23intra none_crf28intra glaze_crf23intra glaze_crf28intra)
+CONDS+=(noise3 noise3_crf32intra none_crf23intra none_crf28intra glaze_crf23intra glaze_crf28intra)
 for p in none noise mist glaze; do CONDS+=(${p}_avg ${p}_crf32_avg ${p}_nbr ${p}_crf32_nbr ${p}_den ${p}_crf32_den); done
+[ -z "$ONLY" ] || CONDS=($ONLY)   # ONLY="none noise3 ..." with its own SCORES dir: just these conditions
 python "$C/metric2/embed.py" --kind frames --root "$ROOT/frames" --weights "$W" --out "$S/m2_frames" \
     --conditions "${CONDS[@]}"
 python "$C/metric2/embed.py" --kind outputs --root "$O" --weights "$W" --out "$S/m2_outputs" \

@@ -31,11 +31,13 @@ more protection). 95% CI over clips. Full numbers, caveats and data paths: [FIND
 | **effect** after a simple denoising filter | -0.181 [-0.199, -0.164] | -0.004 [-0.006, -0.001] |
 
 - **Glaze's effect is real but fragile:** random noise of its size changes nothing (0.000), and Glaze lowers the score in
-  all 12 clips. CRF 23 / 28 / 32 leave -0.066 / -0.044 / -0.030.
+  all 12 clips. CRF 23 / 28 / 32 leave -0.066 / -0.044 / -0.030, but after CRF 32 noise of its size also gives -0.017,
+  so more than half of the remainder is not specific to Glaze.
+- **Mist before compression looks more like a damaged video than a lost style:** its videos score 0.32 against their own artist,
+  while unprotected videos score 0.48 against other artists.
 - **Same pattern on Wan2.2:** Mist -0.439, Glaze -0.093; after CRF 32 -0.235 and -0.042.
-- **At default settings, neither tool gave both a small change to the drawing and an effect that lasts.** Glaze's change
-  is small, but compression removes most of its effect and a simple filter practically all of it. More of Mist's effect
-  lasts, but it changes the drawing much more, and the filter still takes back most of it.
+- **So at default settings,** the effect that lasts (Mist) comes with a large change to the drawing, and the small change (Glaze) comes with
+  an effect that mostly does not last.
 - **Each column stands on its own:** is this tool useful as it ships? It is not a comparison of the two methods, whose
   defaults differ a lot in strength. For scale, in the Glaze paper's survey 32.8% of artists
   were willing to use a change of LPIPS 0.2; every Mist frame here is above that. We did not ask artists or viewers which change they would accept.
@@ -69,7 +71,7 @@ These conditions need every frame of a clip protected, which was done for Mist o
 - FVD agrees: Mist moves SVD's videos far outside the no-change noise floor at every level; noise does not, and
   Glaze only reaches its upper edge without compression.
 
-**Not covered:** Glaze in a fully protected video, a viewer study, other image-to-video models, learned purification
+**Not covered:** Glaze in a fully protected video, a viewer study, image-to-video models other than SVD, SVD-XT and Wan2.2, learned purification
 attackers, other datasets. Both style measures
 partly measure scene content as well as style: neither recognises an artist across scenes (see FINDINGS.md).
 
